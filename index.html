@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>生活</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23215c45'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="把今天要做的事记下来。页面上的提示都用中文显示。" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">日常生活</p>
+        <h1>生活</h1>
+        <p class="date" id="today">今天</p>
+        <p class="summary" id="summary">还没有事项</p>
+      </header>
+
+      <aside class="prompt" aria-live="polite">
+        <span class="prompt-label">提示</span>
+        <p id="prompt-text">写下一件今天要做的事，最多 40 个字。</p>
+      </aside>
+
+      <section class="card" aria-labelledby="add-heading">
+        <h2 id="add-heading">添加事项</h2>
+        <form id="add-form" novalidate>
+          <label for="item-input">事项内容</label>
+          <input
+            id="item-input"
+            name="text"
+            type="text"
+            maxlength="40"
+            placeholder="例如：买菜、给家人打电话"
+            autocomplete="off"
+            enterkeyhint="done"
+          />
+          <p class="hint" id="field-hint">按回车添加。最多 40 个字。</p>
+          <p class="count" id="char-count" aria-live="polite">已输入 0/40 个字</p>
+          <p class="error" id="field-error" role="alert" hidden></p>
+          <button type="submit">添加</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="list-heading">
+        <div class="list-head">
+          <h2 id="list-heading">今日事项</h2>
+          <button type="button" id="clear-done" class="ghost">清除已完成</button>
+        </div>
+        <p class="empty" id="empty">还没有事项。先在上面写下一件吧。</p>
+        <ul id="list"></ul>
+      </section>
+
+      <p class="footnote">事项只保存在这台浏览器里，不会上传。</p>
+    </main>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h3 id="confirm-title">请确认</h3>
+        <p id="confirm-body"></p>
+        <div class="dialog-actions">
+          <button value="cancel" class="ghost">取消</button>
+          <button value="ok" class="danger" id="confirm-ok">确定</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">请启用 JavaScript 后使用本页。</p>
+    </noscript>
+
+    <script src="app.js"></script>
+  </body>
+</html>
